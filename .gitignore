@@ -1,0 +1,17 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Deploy artifacts (no need in repo)
+*.zip
+*.tar.gz
+
+# Planning (keep locally, not in repo)
+PRD/
+Proto/

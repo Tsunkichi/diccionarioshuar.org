@@ -1,0 +1,5 @@
+# Exclude dev/planning files from the Docker image
+PRD/
+Proto/
+.gitignore
+*.md
