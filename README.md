@@ -14,14 +14,15 @@ Despliegue continuo via Coolify + GitHub. Cada push a `main` desencadena un rede
 
 ```
 .
-├── index.html       ← el sitio completo
+├── index.html       ← el sitio completo (con redes, sección Acerca de y Línea de Tiempo interactiva)
+├── imágenes/        ← carpetas de fotografías organizadas por fechas y eventos
 ├── Dockerfile       ← nginx:alpine
-├── nginx.conf       ← config de producción (headers, gzip, health check)
+├── nginx.conf       ← config de producción (headers, gzip, health check, caché de medios)
 └── .dockerignore
 ```
 
-## Actualizar el sitio
+## Agregar nuevos eventos a la Línea de Tiempo
 
-1. Edita `index.html`
-2. `git add index.html && git commit -m "update" && git push`
-3. Coolify detecta el push y redespliega automáticamente
+1. Crea una carpeta dentro de `imágenes/` con la fecha y nombre del evento, y coloca dentro las fotos (ej. `.jpg`, `.png`, `.webp`).
+2. En `index.html`, añade un nuevo objeto al arreglo `TIMELINE_EVENTS` en la etiqueta `<script>` con la fecha, título, descripción, ruta de la carpeta y los nombres de las fotos.
+3. Haz `git add . && git commit -m "nuevo evento en la línea de tiempo" && git push` para el despliegue automático.
